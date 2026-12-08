@@ -1,6 +1,7 @@
 #include "led_matrix.h"
 #include "led_matrix_pictures.h"
 #include <Arduino.h>
+#include <string.h>
 
 ArduinoLEDMatrix matrix;
 
@@ -44,7 +45,7 @@ void zeige(byte bild[8][12])
 // Function to load text
 // ----------------------------------------------------
 
-void zeige(char* text, int speed) {
+void zeige(const char* text, int speed) {
     if (text == nullptr) return;
 
     int textLen = strlen(text);

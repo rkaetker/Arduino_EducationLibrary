@@ -4,10 +4,6 @@
 #include "ArduinoGraphics.h"
 #include "Arduino_LED_Matrix.h"
 
-// ----------------------------------------------------
-// Here we got some seettings and further definitions
-// ----------------------------------------------------
-
 enum SYMBOLS {
     SMILEY,
     HERZ,
@@ -24,18 +20,15 @@ enum SYMBOLS {
 
 extern ArduinoLEDMatrix matrix;
 
-// ----------------------------------------------------
-// Here we find the functionalities
-// ----------------------------------------------------
-
+// Initialisiert die Matrix.
 void led_matrix_start();
 
+// Zeigt ein eingebautes Symbol, ein eigenes 8x12-Bild oder einen Lauftext.
 void zeige(SYMBOLS symbol);
-
 void zeige(byte bild[8][12]);
+void zeige(const char* text, int speed);
 
-void zeige(char* text, int speed);
-
+// Loescht die Anzeige.
 void loeschen();
 
 #endif
