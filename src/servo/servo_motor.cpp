@@ -21,13 +21,13 @@ bool servo_anschliessen(uint8_t pin)
     }
 
     servo_angeschlossen = true;
-    servo_motor.write(SERVO_MITTE);
+    servo_motor.write(MITTE);
     return true;
 }
 
-bool drehe_motor(int winkel)
+bool drehe_servo_motor(int winkel)
 {
-    if (!servo_angeschlossen || winkel < SERVO_LINKS || winkel > SERVO_RECHTS) {
+    if (!servo_angeschlossen || winkel < LINKS || winkel > RECHTS) {
         return false;
     }
 
@@ -35,13 +35,13 @@ bool drehe_motor(int winkel)
     return true;
 }
 
-bool drehe_motor(SERVO_POSITION position)
+bool drehe_servo_motor(SERVO_POSITION position)
 {
     switch (position) {
-        case SERVO_LINKS:
-        case SERVO_MITTE:
-        case SERVO_RECHTS:
-            return drehe_motor(static_cast<int>(position));
+        case LINKS:
+        case MITTE:
+        case RECHTS:
+            return drehe_servo_motor(static_cast<int>(position));
         default:
             return false;
     }
